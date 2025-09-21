@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Bestie!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #ffd6f2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+    }
+
+    /* 🎂 Cake */
+    .cake {
+      width: 220px;
+      height: 130px;
+      background: #ff69b4;
+      margin: 0 auto 20px;
+      border-radius: 15px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: -35px;
+      left: 90px;
+      width: 10px;
+      height: 35px;
+      background: #FFD700;
+      border-radius: 5px;
+      box-shadow: -20px 0 #FFD700, 20px 0 #FFD700;
+    }
+    .flame {
+      position: absolute;
+      top: -45px;
+      left: 93px;
+      width: 6px;
+      height: 10px;
+      background: orange;
+      border-radius: 50%;
+      animation: flicker 1s infinite;
+      box-shadow: 0 0 10px orange;
+    }
+    .flame::before,
+    .flame::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 6px;
+      height: 10px;
+      background: orange;
+      border-radius: 50%;
+    }
+    .flame::before {
+      left: -20px;
+    }
+    .flame::after {
+      left: 20px;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* 🎁 Button */
+    .btn-blow {
+      padding: 12px 30px;
+      background: #ff1493;
+      color: white;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-blow:hover {
+      background: #c71585;
+    }
+
+    /* 📖 Card */
+    .card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 650px;
+      height: 350px;
+      background: white;
+      border-radius: 20px;
+      border: 4px solid #ff69b4;
+      display: flex;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      transition: transform 0.8s ease;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .card.open {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .card-page {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(to bottom right, #fff0f5, #ffe4ec);
+      border-right: 2px dashed #ff69b4;
+    }
+
+    .card-page:last-child {
+      border-right: none;
+    }
+
+    .card h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5em;
+      color: #ff1493;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-size: 1.1em;
+      color: #444;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .highlight {
+      color: #ff1493;
+      font-weight: bold;
+    }
+
+    .decor {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: url('https://cdn-icons-png.flaticon.com/512/744/744922.png') no-repeat center;
+      background-size: contain;
+    }
+
+    .decor.top-left {
+      top: 10px;
+      left: 10px;
+    }
+
+    .decor.top-right {
+      top: 10px;
+      right: 10px;
+    }
+
+    .decor.bottom-left {
+      bottom: 10px;
+      left: 10px;
+    }
+
+    .decor.bottom-right {
+      bottom: 10px;
+      right: 10px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="color:#ff1493; font-family:'Pacifico', cursive; font-size: 2.8em; margin-bottom: 20px;">
+      🎉 Happy Birthday, Bestie! 🎉
+    </h1>
+
+    <!-- 🎂 Cake -->
+    <div class="cake">
+      <div class="flame" id="flame"></div>
+    </div>
+
+    <!-- 🎁 Button -->
+    <button class="btn-blow" onclick="blowCandles()">Blow the Candles!</button>
+
+    <!-- 📖 Card -->
+    <div class="card" id="card">
+      <div class="card-page">
+        <div class="decor top-left"></div>
+        <div class="decor bottom-right"></div>
+        <h2>To My Favorite Human 💖</h2>
+        <p>
+          You light up every room with your smile. 
+          You are <span class="highlight">beautiful, strong, and irreplaceable</span>. 
+          I’m so lucky to call you my best friend.
+        </p>
+      </div>
+      <div class="card-page">
+        <div class="decor top-right"></div>
+        <div class="decor bottom-left"></div>
+        <p>
+          Here's to laughter, crazy memories, and endless love. 💫<br/>
+          May this year bring you all the happiness your heart can hold. <br/>
+          <span class="highlight">Happy Birthday, you legend!</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function blowCandles() {
+      const flame = document.getElementById('flame');
+      flame.style.display = 'none';
+
+      const card = document.getElementById('card');
+      card.classList.add('open');
+    }
+  </script>
+</body>
+</html>
